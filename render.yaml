@@ -1,0 +1,14 @@
+services:
+  - type: cron
+    name: fjord-checker
+    runtime: python
+    schedule: "0 * * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python check_fjord.py
+    envVars:
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: NOTIFY_EMAIL
+        value: sidharth.sahoo@gmail.com
